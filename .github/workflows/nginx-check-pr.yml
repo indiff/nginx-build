@@ -2034,10 +2034,11 @@ jobs:
         run: |
           set -xe
           git fetch --tags
-          TAGS=( $(git tag -l "*2025*" | sort -r) )
+          YEAR=$(date +%Y)
+          TAGS=( $(git tag -l "*${YEAR}*" | sort -r) )
 
-          KEEP_LATEST=14
-          KEEP_MONTHLY=24
+          KEEP_LATEST=50
+          KEEP_MONTHLY=10
 
           LATEST_TAGS=()
           MONTHLY_TAGS=()

@@ -875,7 +875,7 @@ jobs:
           wget_gnu libtool/libtool-2.6.2.tar.gz
           tar -xzf libtool-2.6.2.tar.gz
           cd libtool-2.6.2
-          ./bootstrap --force
+          # ./bootstrap --force
           env CC=/opt/gcc-indiff/bin/gcc CXX=/opt/gcc-indiff/bin/g++ LDFLAGS="-Wl,--strip-all -Wl,--gc-sections -Wl,-rpath=\$ORIGIN:\$ORIGIN/../lib64:\$ORIGIN/../lib" \
           ./configure --prefix=/usr/local
           make -j$(nproc)

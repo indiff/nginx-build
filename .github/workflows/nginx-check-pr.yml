@@ -845,6 +845,66 @@ jobs:
           # cp -f /opt/gcc-indiff/lib/libzstd.so.1 /opt/gcc-indiff/lib64/
           # cp -f /opt/gcc-indiff/lib/libzstd.a /opt/gcc-indiff/lib64/
 
+          function wget_gnu(){
+              local suffix=$1
+              wget https://ftp.gnu.org/gnu/$suffix || wget https://mirrors.aliyun.com/gnu/$suffix
+          }
+          mkdir -p /opt/thetools
+          
+
+          # autoconf 2.73
+          cd /opt/thetools
+          wget_gnu autoconf/autoconf-2.73.tar.gz
+          tar -xzf autoconf-2.73.tar.gz
+          cd autoconf-2.73
+          ./configure --prefix=/usr/local
+          make -j$(nproc)
+          make install
+
+          cd /opt/thetools
+          wget_gnu automake/automake-1.20.tar.gz
+          tar -xzf automake-1.20.tar.gz
+          cd automake-1.20
+          ./bootstrap
+          env CC=/opt/gcc-indiff/bin/gcc CXX=/opt/gcc-indiff/bin/g++ LDFLAGS="-fuse-ld=lld -Wl,--strip-all -Wl,--gc-sections" CFLAGS="-O2 -march=native" CXXFLAGS="-O2 -march=native" \
+          ./configure --prefix=/usr/local
+          make -j$(nproc)
+          make install
+
+          cd /opt/thetools
+          wget_gnu libtool/libtool-2.6.2.tar.gz
+          tar -xzf libtool-2.6.2.tar.gz
+          cd libtool-2.6.2
+          ./bootstrap --force
+          env CC=/opt/gcc-indiff/bin/gcc CXX=/opt/gcc-indiff/bin/g++ LDFLAGS="-Wl,--strip-all -Wl,--gc-sections -Wl,-rpath=\$ORIGIN:\$ORIGIN/../lib64:\$ORIGIN/../lib" \
+          ./configure --prefix=/usr/local
+          make -j$(nproc)
+          make install
+
+          cd /opt/thetools
+          wget https://pkgconfig.freedesktop.org/releases/pkg-config-0.29.2.tar.gz
+          tar -xzf pkg-config-0.29.2.tar.gz
+          cd pkg-config-0.29.2
+          env CC=/opt/gcc-indiff/bin/gcc CXX=/opt/gcc-indiff/bin/g++ LDFLAGS="-Wl,--strip-all -Wl,--gc-sections -Wl,-rpath=\$ORIGIN:\$ORIGIN/../lib64:\$ORIGIN/../lib"  \
+          ./configure --prefix=/usr/local --with-internal-glib
+          make CFLAGS="-Ubool -std=gnu11 -O2" -j$(nproc)
+          make install
+          /usr/local/bin/pkg-config --version
+
+          cd /opt/thetools
+          wget_gnu m4/m4-1.4.21.tar.gz
+          tar -xzf m4-1.4.21.tar.gz
+          cd m4-1.4.21
+          env CC=/opt/gcc-indiff/bin/gcc CXX=/opt/gcc-indiff/bin/g++ CFLAGS="-I/opt/gcc-indiff/include " LDFLAGS="-Wl,-rpath=\$ORIGIN:\$ORIGIN/../lib64:\$ORIGIN/../lib"  \
+          ./configure --prefix=/usr/local
+          make -j$(nproc)
+          make install
+          make all -j"$JOBS"
+          
+          # 把 /usr/local 放前面
+          export PATH="/usr/local/bin:$PATH"
+          autoconf --version
+
           mkdir -p /withlib
           git clone --filter=blob:none --depth 1 https://github.com/vozlt/nginx-module-vts.git /withlib/nginx-module-vts
           export openssl3_ver="${{ github.event.inputs.openssl3Ver }}"

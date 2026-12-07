@@ -865,7 +865,7 @@ jobs:
           wget_gnu automake/automake-1.20.tar.gz
           tar -xzf automake-1.20.tar.gz
           cd automake-1.20
-          ./bootstrap
+          # ./bootstrap
           env CC=/opt/gcc-indiff/bin/gcc CXX=/opt/gcc-indiff/bin/g++ LDFLAGS="-fuse-ld=lld -Wl,--strip-all -Wl,--gc-sections" CFLAGS="-O2 -march=native" CXXFLAGS="-O2 -march=native" \
           ./configure --prefix=/usr/local
           make -j$(nproc)

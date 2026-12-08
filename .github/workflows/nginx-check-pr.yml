@@ -831,7 +831,7 @@ jobs:
 
           echo "[centos-sclo-rh]" > /etc/yum.repos.d/centos7-sclo-rh.repo
           echo "name=CentOS-7 - SCLo rh" >> /etc/yum.repos.d/centos7-sclo-rh.repo
-          echo "baseurl=https://mirrors.aliyun.com/centos-vault/sclo/7/rh/\$basearch/" >> /etc/yum.repos.d/centos7-sclo-rh.repo
+          echo "baseurl=https://mirrors.aliyun.com/centos-vault/7.7.1908/sclo/x86_64/rh/" >> /etc/yum.repos.d/centos7-sclo-rh.repo
           echo "gpgcheck=1" >> /etc/yum.repos.d/centos7-sclo-rh.repo
           echo "gpgkey=https://www.centos.org/keys/RPM-GPG-KEY-CentOS-SIG-SCLo" >> /etc/yum.repos.d/centos7-sclo-rh.repo
           echo "enabled=1" >> /etc/yum.repos.d/centos7-sclo-rh.repo

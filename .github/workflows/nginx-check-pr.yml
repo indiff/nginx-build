@@ -843,6 +843,15 @@ jobs:
           scl enable rh-perl526 bash
           perl -v
           # yum install -y  perl-Test-Simple perl-FindBin perl-IPC-Cmd perl-Time-Piece perl-Text-Template perl-File-Compare perl-File-Copy perl-Data-Dumper
+          yum install -y rh-perl526-perl-Time-Piece rh-perl526-perl-IPC-Cmd rh-perl526-perl-Text-Template rh-perl526-perl-Test-Simple rh-perl526-perl-Data-Dumper
+          scl enable rh-perl526 -- perl -e '
+          use Time::Piece;
+          use IPC::Cmd;
+          use Text::Template;
+          use Test::Simple;
+          use Data::Dumper;
+          print "All ok\n";
+          '
 
 
           # update git

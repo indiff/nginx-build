@@ -1008,6 +1008,8 @@ jobs:
           # /withlib/lua-nginx-module/src/ngx_http_lua_util.c:4589:32: error: 'ngx_quic_input_handler' undeclared (first use in this function); did you mean 'ngx_quic_pto_handler'?
           #  https://github.com/openresty/lua-nginx-module/blob/master/src/ngx_http_lua_util.c#L4589       || c->read->handler != ngx_quic_input_handler)
           # --with-http_v3_module \
+          source /opt/rh/rh-perl526/enable
+          export PERL5LIB="/opt/rh/rh-perl526/root/usr/lib64/perl5:/opt/rh/rh-perl526/root/usr/share/perl5:$PERL5LIB"
           ./auto/configure \
             --conf-path=conf/nginx.conf \
             --pid-path=logs/nginx.pid \

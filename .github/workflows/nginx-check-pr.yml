@@ -23,9 +23,10 @@ on:
       pcre2_ver:
         description: 'Select Pcre Version'
         type: choice
-        default: "10.49"
+        default: "10.50"
         required: false
         options: 
+          - "10.50"
           - "10.49"
           - "10.45"
           - "10.44"

@@ -61,7 +61,7 @@ env:
   openssl3_ver: 3.6.5
   # https://github.com/PCRE2Project/pcre2/releases
   # https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.44/pcre2-10.44.tar.gz
-  pcre2_ver: 10.49
+  pcre2_ver: 10.50
   # https://github.com/madler/zlib/releases
   # https://zlib.net/ https://github.com/madler/zlib
   zlib_ver: 1.4

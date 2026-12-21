@@ -58,14 +58,14 @@ on:
     - cron: '3 8 * * *' # UTC 时间 1:00 对应中国时间 9:00
 env:
   # https://github.com/openssl/openssl
-  openssl3_ver: 3.6.5
+  openssl3_ver: "3.6.5"
   # https://github.com/PCRE2Project/pcre2/releases
   # https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.44/pcre2-10.44.tar.gz
-  pcre2_ver: 10.50
+  pcre2_ver: "10.50"
   # https://github.com/madler/zlib/releases
   # https://zlib.net/ https://github.com/madler/zlib
-  zlib_ver: 1.4
-  openssl_ver: 1.1.1w
+  zlib_ver: "1.4"
+  openssl_ver: "1.1.1w"
   gcc_indiff_ubuntu_url: "https://github.com/indiff/gcc-build/releases/download/gcc-17.0.0-202610150928/gcc-ubuntu-x86-20261015_085311.tar.xz"
   gcc_indiff_centos7_url: "https://github.com/indiff/gcc-build/releases/download/20250818_1113_16.0.0/gcc-indiff-centos7-16.0.0-x86_64-20250818_1111.xz"
 jobs:
